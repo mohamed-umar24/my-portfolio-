@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Umar - 3D Portfolio</title>
+    <style>
+        /* =========================================
+           3D CYBER-TECH COLOR PALETTE & VARIABLES
+           ========================================= */
+        :root {
+            --bg-color: #0b0f19;         /* Deep Space Blue Background */
+            --card-bg: #151b29;          /* Slightly Lighter Blue for Cards */
+            --accent-cyan: #00f0ff;      /* Neon Cyan */
+            --accent-pink: #ff007a;      /* Neon Pink */
+            --text-main: #e6edf3;        /* Off-White Text */
+            --text-muted: #8b949e;       /* Gray Muted Text */
+            --border-color: #30363d;     /* Subtle Border */
+            --glass-bg: rgba(21, 27, 41, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255, 0, 122, 0.05), transparent 25%);
+        }
+
+        /* =========================================
+           NAVIGATION (GLASSMORPHISM)
+           ========================================= */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: var(--text-main);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 2px;
+            bottom: -5px; left: 0;
+            background-color: var(--accent-cyan);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        nav ul li a:hover { color: var(--accent-cyan); }
+        nav ul li a:hover::after { width: 100%; }
+
+        /* =========================================
+           LAYOUT & SECTIONS
+           ========================================= */
+        section {
+            padding: 100px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        h2.section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            display: inline-block;
+            position: relative;
+            color: #fff;
+        }
+
+        h2.section-title::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -10px;
+            width: 60%; height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), transparent);
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        /* =========================================
+           HERO SECTION (3D Elements)
+           ========================================= */
+        #home {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .hero-img {
+            width: 350px;
+            height: 450px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .hero-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .hero-img:hover {
+            transform: translateY(-10px) rotateY(-5deg) rotateX(5deg);
+            box-shadow: -20px 20px 50px rgba(0, 240, 255, 0.2);
+            border-color: var(--accent-cyan);
+        }
+
+        .hero-img:hover img { transform: scale(1.05); }
+
+        /* Main Buttons */
+        .hero-actions { display: flex; gap: 20px; margin-top: 30px; }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 14px 32px; font-size: 1rem; font-weight: 600; text-decoration: none;
+            text-transform: uppercase; letter-spacing: 1px; border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .primary-btn {
+            background: linear-gradient(45deg, var(--accent-cyan), #009dff);
+            color: #000;
+            box-shadow: 0 10px 20px rgba(0, 240, 255, 0.3);
+            border: none;
+        }
+
+        .primary-btn:hover {
+            box-shadow: 0 15px 30px rgba(0, 240, 255, 0.6);
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .secondary-btn {
+            background: transparent; color: var(--text-main);
+            border: 2px solid var(--accent-pink);
+            box-shadow: 0 0 10px rgba(255, 0, 122, 0.2), inset 0 0 10px rgba(255, 0, 122, 0.1);
+        }
+
+        .secondary-btn:hover {
+            background: var(--accent-pink); color: #fff;
+            box-shadow: 0 10px 20px rgba(255, 0, 122, 0.5);
+            transform: translateY(-5px);
+        }
+
+        /* =========================================
+           3D GRID CARDS
+           ========================================= */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            perspective: 1200px; /* Essential for 3D effect inside grid */
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 15px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+            background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-pink));
+            opacity: 0; transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) rotateX(4deg) rotateY(-4deg);
+            box-shadow: 15px 25px 40px rgba(0, 0, 0, 0.6), -5px -5px 15px rgba(0, 240, 255, 0.05);
+            border-color: rgba(0, 240, 255, 0.3);
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card h3 { font-size: 1.5rem; margin-bottom: 15px; color: #fff; transform: translateZ(20px); }
+        .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 10px; transform: translateZ(15px); }
+        
+        .tags { transform: translateZ(10px); }
+        .tags span {
+            display: inline-block; padding: 5px 12px; border: 1px solid var(--border-color);
+            border-radius: 50px; font-size: 0.8rem; margin-right: 5px; margin-bottom: 5px;
+            color: var(--accent-cyan); background: rgba(0, 240, 255, 0.05);
+        }
+
+        /* =========================================
+           CERTIFICATES & LIGHTBOX
+           ========================================= */
+        .cert-card {
+            text-align: center; padding: 20px;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        
+        .cert-img-placeholder {
+            width: 100%; height: 220px; background: #000; border-radius: 10px;
+            margin-bottom: 15px; display: flex; align-items: center; justify-content: center;
+            border: 1px solid var(--border-color); overflow: hidden; position: relative; cursor: pointer;
+            transform: translateZ(30px); /* Pops image out of card */
+            transition: all 0.4s ease;
+        }
+
+        .cert-img-placeholder img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; opacity: 0.8; }
+        
+        .cert-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 240, 255, 0.2); backdrop-filter: blur(2px); color: #fff;
+            display: flex; align-items: center; justify-content: center; opacity: 0;
+            transition: 0.3s ease; font-weight: bold; letter-spacing: 2px;
+            text-shadow: 0 0 10px #000; text-transform: uppercase; font-size: 1rem;
+        }
+
+        .cert-img-placeholder:hover img { transform: scale(1.1); opacity: 1; }
+        .cert-img-placeholder:hover .cert-overlay { opacity: 1; }
+        .cert-img-placeholder:hover { box-shadow: 0 10px 20px rgba(0, 240, 255, 0.3); }
+
+        /* ==========================================
+           3D ANIMATED DOWNLOAD BUTTONS (3 STYLES)
+           ========================================== */
+        .download-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            margin-top: 15px; padding: 10px 20px; font-weight: bold; font-size: 0.85rem;
+            text-transform: uppercase; letter-spacing: 1px; text-decoration: none;
+            position: relative; border-radius: 8px; cursor: pointer;
+            transform: translateZ(25px); /* 3D pop */
+        }
+
+        /* Style 1: Neon 3D Hover Expansion */
+        .btn-style-1 {
+            background: transparent; color: var(--accent-cyan); border: 1px solid var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.1), inset 0 0 5px rgba(0, 240, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .btn-style-1:hover {
+            background: var(--accent-cyan); color: #000;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.6), inset 0 0 10px rgba(255, 255, 255, 0.5);
+            transform: translateZ(35px) scale(1.05);
+        }
+
+        /* Style 2: Tactile 3D Push Button */
+        .btn-style-2 {
+            background: var(--bg-color); color: #fff; border: 1px solid var(--border-color);
+            border-bottom: 5px solid var(--accent-pink); /* Thick bottom for 3D */
+            transition: all 0.1s ease-in-out;
+        }
+        .btn-style-2:hover {
+            border-bottom-width: 1px; transform: translateZ(25px) translateY(4px);
+            background: #1a1a24; color: var(--accent-pink); box-shadow: 0 5px 15px rgba(255, 0, 122, 0.3);
+        }
+
+        /* Style 3: Holographic Flip Button */
+        .btn-style-3 {
+            background: linear-gradient(135deg, #1e252e, #11151a); color: var(--text-main);
+            border: none; box-shadow: inset 2px 2px 5px rgba(255,255,255,0.05), 5px 5px 15px rgba(0,0,0,0.5);
+            transition: all 0.4s ease; transform-style: preserve-3d;
+        }
+        .btn-style-3:hover {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-cyan));
+            color: #fff; transform: translateZ(35px) rotateX(15deg);
+            box-shadow: 0 15px 25px rgba(0, 240, 255, 0.4);
+        }
+
+        /* ==========================================
+           SMOOTH SCROLL ENTRY ANIMATIONS
+           ========================================== */
+        .hidden {
+            opacity: 0;
+            transform: translateY(80px) scale(0.9) perspective(1000px) rotateX(-10deg);
+            transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .show {
+            opacity: 1;
+            transform: translateY(0) scale(1) perspective(1000px) rotateX(0deg);
+        }
+
+        /* Modal (Lightbox) Styles */
+        .modal {
+            display: none; position: fixed; z-index: 2000; padding-top: 60px; left: 0; top: 0;
+            width: 100%; height: 100%; overflow: auto; background-color: rgba(5, 5, 10, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .modal-content {
+            margin: auto; display: block; max-width: 90%; max-height: 85vh; border-radius: 10px;
+            border: 2px solid var(--accent-cyan); box-shadow: 0 0 40px rgba(0, 240, 255, 0.3);
+            animation: zoom3D 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes zoom3D {
+            from {transform: scale(0.5) rotateX(30deg); opacity: 0;}
+            to {transform: scale(1) rotateX(0deg); opacity: 1;}
+        }
+        .close { position: absolute; top: 20px; right: 35px; color: #fff; font-size: 40px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .close:hover { color: var(--accent-pink); transform: scale(1.2); }
+
+        /* =========================================
+           AI CHATBOT (CYBER THEME)
+           ========================================= */
+        .chat-widget-btn {
+            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink)); color: #fff;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; box-shadow: 0 10px 30px rgba(255, 0, 122, 0.4); z-index: 1000;
+            transition: all 0.3s ease; border: 2px solid rgba(255,255,255,0.2);
+        }
+        .chat-widget-btn:hover { transform: scale(1.15) rotate(10deg); }
+
+        .chat-box {
+            position: fixed; bottom: 100px; right: 30px; width: 350px; height: 450px;
+            background-color: var(--card-bg); border: 1px solid var(--accent-cyan); border-radius: 15px;
+            display: none; flex-direction: column; box-shadow: 0 15px 50px rgba(0, 240, 255, 0.2);
+            z-index: 1000; overflow: hidden; animation: slideUpChat 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        @keyframes slideUpChat {
+            from { opacity: 0; transform: translateY(50px) scale(0.8); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, #0d111a, #151b29); border-bottom: 1px solid var(--accent-cyan);
+            padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .chat-header h3 { font-size: 1.1rem; color: #fff; display: flex; align-items: center; gap: 10px; }
+        .chat-header .status-dot { width: 10px; height: 10px; background-color: var(--accent-cyan); border-radius: 50%; box-shadow: 0 0 10px var(--accent-cyan); animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+        
+        .close-chat { cursor: pointer; font-size: 1.5rem; color: #888; transition: 0.3s; }
+        .close-chat:hover { color: var(--accent-pink); }
+
+        .chat-messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; background: #070a10; }
+        .message { max-width: 80%; padding: 12px 16px; border-radius: 12px; font-size: 0.9rem; line-height: 1.4; word-wrap: break-word; }
+        .message.bot { background-color: #151b29; color: var(--text-main); align-self: flex-start; border-bottom-left-radius: 0; border: 1px solid var(--border-color); }
+        .message.user { background: linear-gradient(135deg, var(--accent-cyan), #009dff); color: #000; align-self: flex-end; border-bottom-right-radius: 0; font-weight: 600; box-shadow: 0 5px 15px rgba(0,240,255,0.2); }
+
+        .chat-input-area { display: flex; padding: 15px; background-color: #0b0f19; border-top: 1px solid var(--border-color); }
+        .chat-input-area input { flex: 1; padding: 12px 15px; background-color: #151b29; border: 1px solid var(--border-color); color: white; border-radius: 20px; outline: none; transition: 0.3s; }
+        .chat-input-area input:focus { border-color: var(--accent-cyan); box-shadow: 0 0 10px rgba(0, 240, 255, 0.2); }
+        .chat-input-area button { background: none; border: none; color: var(--accent-cyan); margin-left: 10px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; }
+        .chat-input-area button:hover { transform: scale(1.2) translateX(3px); color: var(--accent-pink); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #home { flex-direction: column-reverse; text-align: center; padding-top: 120px; }
+            .hero-actions { justify-content: center; flex-wrap: wrap; width: 100%; }
+            .btn { width: 100%; max-width: 300px; }
+            nav { padding: 15px 20px; flex-direction: column; gap: 15px; }
+            nav ul { gap: 10px; flex-wrap: wrap; justify-content: center; }
+            .chat-box { width: 90%; right: 5%; bottom: 100px; height: 400px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="fullImage">
+    </div>
+
+    <nav>
+        <h1>MOHAMED UMAR</h1>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <div class="hero-text hidden">
+            <h1>MOHAMED UMAR.T</h1>
+            <p>Software Engineering Graduate | Passionate about Innovation & Problem Solving.</p>
+            <p>I specialize in building responsive, modern, and unique digital experiences using HTML, CSS, JavaScript, and Python.</p>
+            <div class="hero-actions">
+                <a href="UMAR_E22CSR062 .pdf" download="MOHAMED UMAR.T.pdf" class="btn primary-btn">
+                    <span>Download Resume</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </a>
+                <a href="#contact" class="btn secondary-btn">Contact Me</a>
+            </div>
+        </div>
+        <div class="hero-img hidden">
+            <img src="umar.jpg" alt="Mohamed Umar Photo">
+        </div>
+    </section>
+
+    <section id="resume">
+        <h2 class="section-title hidden">Resume & Skills</h2>
+        <div class="grid">
+            <div class="card hidden">
+                <h3>Education</h3>
+                <p><strong>B.E. Computer Science and Engineering</strong></p>
+                <p>EGS Pillay Engineering College (Autonomous)</p>
+                <p>Batch: 2023 - 2026 | CGPA: 7.8</p>
+            </div>
+            
+            <div class="card hidden">
+                <h3>Internships</h3>
+                <div style="margin-bottom: 20px;">
+                    <p><strong>Java Full Stack Developer (Virtual)</strong> - EduSkills & AICTE</p>
+                    <a href="virtual.jpg" download="EduSkills_Java_Internship.jpg" class="download-btn btn-style-1" style="font-size: 0.75rem; padding: 5px 12px; margin-top: 5px;">Download Cert</a>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <p><strong>MERN Full Stack Development</strong> - Eduskills Academy</p>
+                    <a href="mern.jpg" download="EduSkills_MERN_Internship.pdf" class="download-btn btn-style-2" style="font-size: 0.75rem; padding: 5px 12px; margin-top: 5px;">Download Cert</a>
+                </div>
+                <div>
+                    <p><strong>Python Programming</strong> - Code Alpha</p>
+                    <a href="umar.pdf" download="CodeAlpha_Python_Internship.pdf" class="download-btn btn-style-3" style="font-size: 0.75rem; padding: 5px 12px; margin-top: 5px;">Download Cert</a>
+                </div>
+            </div>
+
+            <div class="card hidden">
+                <h3>Technical Skills</h3>
+                <div class="tags">
+                    <span>Python</span> <span>Java (Basics)</span>
+                    <span>HTML</span> <span>CSS</span> <span>JavaScript</span>
+                    <span>Excel</span> <span>Power BI</span>
+                    <span>Figma</span> <span>Canva</span> <span>Photoshop</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title hidden">Projects</h2>
+        <div class="grid">
+            <div class="card hidden">
+                <h3>E-Commerce Website</h3>
+                <p>Developed a responsive E-Commerce Web Application using HTML, CSS, JavaScript. Implemented Product Listing, Shopping Cart, and Interactive UI Components with a mobile-friendly layout.</p>
+                <div class="tags"><span>HTML</span> <span>CSS</span> <span>JS</span> <span>AI</span></div>
+            </div>
+            <div class="card hidden">
+                <h3>Sales Forecasting Web App</h3>
+                <p>Built a sales forecasting web app using LSTM deep learning models. Developed time-series predictions for accurate trends and integrated front-end with back-end for a real-time dashboard.</p>
+                <div class="tags"><span>Python</span> <span>LSTM</span> <span>Deep Learning</span></div>
+            </div>
+            <div class="card hidden">
+                <h3>Smart Plant Watering System</h3>
+                <p>An Arduino-based automated irrigation system. Uses soil moisture sensing and pump control to provide a water-saving smart solution with IoT potential.</p>
+                <div class="tags"><span>Arduino</span> <span>IoT</span> <span>Hardware</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="publications">
+        <h2 class="section-title hidden">Publications & Presentations</h2>
+        <div class="grid">
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('jn.jpg')">
+                    <img src="jn.jpg" alt="IJEDR Journal Publication">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Journal Publication (IJEDR)</h3>
+                <p>Machine Learning-Based Sales Forecasting Web Application Using ARIMA and LSTM Models</p>
+                <a href="certificate.pdf" download class="download-btn btn-style-1">Download Paper</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('ic.jpg')">
+                    <img src="ic.jpg" alt="ICRIET Conference Participation">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Conference Presentation (ICRIET-2026)</h3>
+                <p>Machine Learning-Based Sales Forecasting Web Application Using ARIMA and LSTM Models</p>
+                <a href="Certificate Model.pdf" download class="download-btn btn-style-2">Download Cert</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificates">
+        <h2 class="section-title hidden">Certifications & Workshops</h2>
+        <div class="grid">
+            
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('virtual.jpg')">
+                    <img src="virtual.jpg" alt="Java Full Stack Virtual Internship">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Java Full Stack Virtual Internship</h3>
+                <p>EduSkills Academy & AICTE</p>
+                <a href="virtual.jpg" download class="download-btn btn-style-3">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('dsa.jpg')">
+                    <img src="dsa.jpg" alt="Python Foundation with DSA">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Python Foundation with Data Structures & Algorithms</h3>
+                <p>iTronix Solutions</p>
+                <a href="dsa.jpg" download class="download-btn btn-style-1">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('andriod.jpg')">
+                    <img src="andriod.jpg" alt="Android Development Certification">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Android Development Certification</h3>
+                <p>iTronix Solutions</p>
+                <a href="andriod.jpg" download class="download-btn btn-style-2">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('2d.jpg')">
+                    <img src="2d.jpg" alt="AutoCAD-2D Workshop">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>AutoCAD-2D (Workshop)</h3>
+                <p>Learn Delta</p>
+                <a href="2d.jpg" download class="download-btn btn-style-3">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('series.jpg')">
+                    <img src="series.jpg" alt="Entrepreneur Talk Series">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Entrepreneur Talk Series</h3>
+                <p>EGSP-FIINS</p>
+                <a href="series.jpg" download class="download-btn btn-style-1">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('digital.jpg')">
+                    <img src="digital.jpg" alt="Digital Marketing with AI">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Digital Marketing with AI Workshop</h3>
+                <p>LiveWire</p>
+                <a href="digital.jpg" download class="download-btn btn-style-2">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('java.jpg')">
+                    <img src="java.jpg" alt="HackerRank Java">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Java (Basic)</h3>
+                <p>HackerRank</p>
+                <a href="java.jpg" download class="download-btn btn-style-3">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('python.jpg')">
+                    <img src="python.jpg" alt="HackerRank Python">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Python (Basic)</h3>
+                <p>HackerRank</p>
+                <a href="python.jpg" download class="download-btn btn-style-1">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('ntple.jpg')">
+                    <img src="ntple.jpg" alt="NPTEL HCI">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Human Computer Interaction (Elite)</h3>
+                <p>NPTEL Online Certification</p>
+                <a href="ntple.jpg" download class="download-btn btn-style-2">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('sayam.jpg')">
+                    <img src="sayam.jpg" alt="Swayam Python">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Programming in Python</h3>
+                <p>Swayam Online Education</p>
+                <a href="sayam.jpg" download class="download-btn btn-style-3">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('cousre.jpg')">
+                    <img src="cousre.jpg" alt="Coursera GenAI">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>GenAI for UX Designers</h3>
+                <p>Coursera</p>
+                <a href="cousre.jpg" download class="download-btn btn-style-1">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('network.jpg')">
+                    <img src="network.jpg" alt="Infosys Networking">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Networking and Web Technology</h3>
+                <p>Infosys Springboard</p>
+                <a href="network.jpg" download class="download-btn btn-style-2">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('full.jpg')">
+                    <img src="full.jpg" alt="Full Stack Development">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Full Stack Development with Java</h3>
+                <p>Datanerdz.ai (Codecrush)</p>
+                <a href="full.jpg" download class="download-btn btn-style-3">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('ibm.jpg')">
+                    <img src="ibm.jpg" alt="IBM Artificial Intelligence">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Getting Started with AI</h3>
+                <p>IBM SkillsBuild</p>
+                <a href="ibm.jpg" download class="download-btn btn-style-1">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('jm.jpg')">
+                    <img src="jm.jpg" alt="JM Tech Python">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Python Programming</h3>
+                <p>JM Tech Institute</p>
+                <a href="jm.jpg" download class="download-btn btn-style-2">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('cloud.jpg')">
+                    <img src="cloud.jpg" alt="Cloud Computing Workshop">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Cloud Computing Workshop</h3>
+                <p>Orionshift Private Limited</p>
+                <a href="cloud.jpg" download class="download-btn btn-style-3">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('quiz.jpg')">
+                    <img src="quiz.jpg" alt="Quiz On Quantitative Aptitude">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Quiz On Quantitative Aptitude</h3>
+                <p>Programmers Paradise Club</p>
+                <a href="quiz.jpg" download class="download-btn btn-style-1">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('cloud2.jpg')">
+                    <img src="cloud2.jpg" alt="Webinar On Introduction to Cloud Computing">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Introduction to Cloud Computing</h3>
+                <p>Programmers Paradise Club</p>
+                <a href="cloud2.jpg" download class="download-btn btn-style-2">Download</a>
+            </div>
+
+            <div class="card cert-card hidden">
+                <div class="cert-img-placeholder" onclick="openModal('expo.jpg')">
+                    <img src="expo.jpg" alt="Science Expo">
+                    <div class="cert-overlay">🔍 Click to View</div>
+                </div>
+                <h3>Science Expo 23</h3>
+                <p>E.G.S Pillay Engineering College</p>
+                <a href="expo.jpg" download class="download-btn btn-style-3">Download</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title hidden">Get In Touch</h2>
+        <div class="card hidden" style="text-align: center; max-width: 600px; margin: 0 auto;">
+            <div class="contact-info">
+                <p><strong>Email:</strong> <a href="mailto:umhd496@gmail.com">umhd496@gmail.com</a></p>
+                <p><strong>Phone:</strong> +91 8270199818</p>
+                <p><strong>Location:</strong> Mayiladuthurai</p>
+                <br>
+                <p><a href="https://www.linkedin.com/in/mohamedumae" target="_blank">LinkedIn</a> &nbsp; | &nbsp; <a href="https://github.com/mohamed-umar24" target="_blank">GitHub</a></p>
+            </div>
+        </div>
+    </section>
+
+    <div class="chat-widget-btn" onclick="toggleChat()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <h3><span class="status-dot"></span> AI Assistant</h3>
+            <span class="close-chat" onclick="toggleChat()">&times;</span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">Hello! I'm Mohamed Umar's Virtual Assistant. Want to know more about his skills, projects, or experience? Just ask!</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="userInput" placeholder="Type a message..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Advanced Scroll Animations
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, observerOptions);
+
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+
+        // Lightbox Modal
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("fullImage");
+
+        function openModal(imageSrc) {
+            modal.style.display = "block";
+            modalImg.src = imageSrc;
+        }
+
+        function closeModal() { modal.style.display = "none"; }
+        window.onclick = function(event) { if (event.target == modal) closeModal(); }
+
+        // AI Chatbot
+        const chatBox = document.getElementById("chatBox");
+        const chatMessages = document.getElementById("chatMessages");
+        const userInput = document.getElementById("userInput");
+
+        function toggleChat() {
+            if (chatBox.style.display === "none" || chatBox.style.display === "") {
+                chatBox.style.display = "flex";
+                userInput.focus();
+            } else {
+                chatBox.style.display = "none";
+            }
+        }
+
+        function sendMessage() {
+            const text = userInput.value.trim();
+            if (text === "") return;
+            addMessage(text, "user");
+            userInput.value = "";
+            setTimeout(() => { addMessage(getBotResponse(text), "bot"); }, 800);
+        }
+
+        function handleKeyPress(event) { if (event.key === "Enter") sendMessage(); }
+
+        function addMessage(text, sender) {
+            const msgDiv = document.createElement("div");
+            msgDiv.classList.add("message", sender);
+            msgDiv.textContent = text;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getBotResponse(input) {
+            const lowerInput = input.toLowerCase();
+            if (lowerInput.includes("hello") || lowerInput.includes("hi")) return "Hi there! How can I help you learn more about Mohamed Umar?";
+            if (lowerInput.includes("skill") || lowerInput.includes("tech")) return "Umar is highly skilled in Python, Java, HTML, CSS, JavaScript, and MERN/Java Full Stack development. He also uses tools like Excel, Power BI, and Figma.";
+            if (lowerInput.includes("project")) return "He has built an E-Commerce site, a Sales Forecasting App using LSTM, and an IoT Smart Plant Watering System.";
+            if (lowerInput.includes("internship")) return "He has completed rigorous internships including a Java Full Stack Developer program via EduSkills/AICTE, MERN stack via EduSkills, and Python Programming via Code Alpha.";
+            if (lowerInput.includes("education")) return "Umar is studying B.E. in Computer Science and Engineering at EGS Pillay Engineering College (Batch 2023 - 2026), with a CGPA of 7.8.";
+            if (lowerInput.includes("contact")) return "Reach him via email at umhd496@gmail.com or by phone at +91 8270199818.";
+            return "That's an interesting question! Please reach out to Umar directly via the Contact section for a more detailed answer.";
+        }
+    </script>
+</body>
+</html>
